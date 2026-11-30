@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktywny Film - Praca Inżynierska</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <video id="background-video" autoplay muted loop playsinline>
+        <source src="videos/background.mp4" type="video/mp4">
+    </video>
+
+    <div id="start-screen" class="menu-screen">
+        <button id="start-button" class="menu-btn">Rozpocznij dzień</button>
+        <p class="fullscreen-hint">Naciśnij F11, aby wejść w tryb pełnoekranowy</p>
+    </div>
+
+    <div id="video-container">
+        <video id="video-player" playsinline></video>
+        <div id="hotspot-overlay">
+            <button id="left-hotspot" class="hotspot">OPCJA A</button>
+            <button id="right-hotspot" class="hotspot">OPCJA B</button>
+        </div>
+        <p id="choose-card-text">Wybierz opcję</p>
+        <div id="countdown-bar"></div>
+    </div>
+
+    <div id="end-screen" class="menu-screen" style="display: none;">
+        <button id="restart-button" class="menu-btn">Rozpocznij od nowa</button>
+        <p class="fullscreen-hint">Naciśnij F11, aby wejść w tryb pełnoekranowy</p>
+    </div>
+
+    <button id="subtitle-btn" class="subtitle-toggle-btn">Napisy: PL</button>
+    <div id="volume-control" class="volume-control-panel">
+        <button id="mute-btn">🔊</button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

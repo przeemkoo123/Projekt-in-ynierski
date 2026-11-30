@@ -92,12 +92,12 @@ Sure, I'm down.`
 00:00:09,199 --> 00:00:19,880
 Yo, you going out tonight?`
     },
-    "videos/moduł1.mp4": {
+    "videos/modul1.mp4": {
         pl: ``,
         
         en: ``
     },
-    "videos/moduł2.mp4": {
+    "videos/modul2.mp4": {
         pl: `1
 00:00:33,619 --> 00:00:35,000
 Dzień dobry.
@@ -115,7 +115,7 @@ Good morning.
 What are we doing?
 `
     },
-    "videos/moduł2.1.1.mp4": {
+    "videos/modul2.1.1.mp4": {
         pl: `1
 00:00:00,440 --> 00:00:01,719
 Dzięki, ale chyba wolę zrobić sam.
@@ -192,7 +192,7 @@ obviously just as I said earlier,
 you don't get credit, but tomorrow you can
 improve this grade.`
     },
-    "videos/moduł2.1.2.mp4": {
+    "videos/modul2.1.2.mp4": {
         pl: `1
 00:00:00,239 --> 00:00:01,559
 Dzięki, ale chyba wolę zrobić sam.
@@ -275,7 +275,7 @@ you don't get credit, but
 00:00:27,760 --> 00:00:32,320
 you can improve this grade tomorrow.`
     },
-    "videos/moduł2.2.mp4": {
+    "videos/modul2.2.mp4": {
         pl: `1
 00:00:00,519 --> 00:00:01,800
 Jasne, możemy zrobić.
@@ -358,7 +358,7 @@ Five.
 00:00:55,480 --> 00:00:55,800
 Good.`
     },
-    "videos/moduł3.1.mp4": {
+    "videos/modul3.1.mp4": {
         pl: ``,
         
         en: `1
@@ -373,7 +373,7 @@ Sure, just tell me what time.
 00:00:04,639 --> 00:00:07,639
 Cool. `
     },
-    "videos/moduł3.2.mp4": {
+    "videos/modul3.2.mp4": {
         pl: ``,
         
         en: `1
@@ -632,20 +632,20 @@ let countdownStartTime = 0;
 let countdownEndTime = 0;
 let videoHistory = [];
 
-const videoList = [ "videos/scena1.mp4", "videos/moduł1.mp4", "videos/moduł2.mp4", "videos/scena2.mp4", "videos/solo.mp4", "videos/group.mp4", "videos/moduł2.1.1.mp4", "videos/moduł2.1.2.mp4", "videos/scena3.mp4", "videos/moduł3.1.mp4", "videos/moduł3.2.mp4" ];
+const videoList = [ "videos/scena1.mp4", "videos/modul1.mp4", "videos/modul2.mp4", "videos/scena2.mp4", "videos/solo.mp4", "videos/group.mp4", "videos/modul2.1.1.mp4", "videos/modul2.1.2.mp4", "videos/scena3.mp4", "videos/modul3.1.mp4", "videos/modul3.2.mp4" ];
 
 // --- 2. KONFIGURACJA SCEN I TŁUMACZEŃ ---
 const sceneConfig = {
     "videos/scena1.mp4": {
-        hotspots: [ { videoLink: "videos/moduł1.mp4", startTime: 28, endTime: 42 }, { videoLink: "videos/moduł2.mp4", startTime: 28, endTime: 42 } ],
+        hotspots: [ { videoLink: "videos/modul1.mp4", startTime: 28, endTime: 42 }, { videoLink: "videos/modul2.mp4", startTime: 28, endTime: 42 } ],
         texts: { pl: { left: "Wstań", right: "Śpij dalej" }, en: { left: "Get up", right: "Sleep more" } }
     },
     "videos/scena2.mp4": {
-        hotspots: [ { videoLink: "videos/moduł2.1.1.mp4", startTime: 33, endTime: 43 }, { videoLink: "videos/moduł2.1.2.mp4", startTime: 33, endTime: 43 }, { videoLink: "videos/moduł2.2.mp4", startTime: 33, endTime: 43 } ],
+        hotspots: [ { videoLink: "videos/modul2.1.1.mp4", startTime: 33, endTime: 43 }, { videoLink: "videos/modul2.1.2.mp4", startTime: 33, endTime: 43 }, { videoLink: "videos/modul2.2.mp4", startTime: 33, endTime: 43 } ],
         texts: { pl: { left: "Rób samodzielnie", right: "Rób grupowo" }, en: { left: "Do it yourself", right: "Do it in a group" } }
     },
     "videos/scena3.mp4": {
-        hotspots: [ { videoLink: "videos/moduł3.1.mp4", startTime: 11, endTime: 15 }, { videoLink: "videos/moduł3.2.mp4", startTime: 11, endTime: 15 } ],
+        hotspots: [ { videoLink: "videos/modul3.1.mp4", startTime: 11, endTime: 15 }, { videoLink: "videos/modul3.2.mp4", startTime: 11, endTime: 15 } ],
         texts: { pl: { left: "Wyjdź ze znajomymi", right: "Zostań w akademiku" }, en: { left: "Go out with friends", right: "Stay in dorm" } }
     }
 };
@@ -670,8 +670,6 @@ function convertSrtToVtt(srtData) {
 }
 
 function clearSubtitles() {
-    // 1. Najpierw czyścimy aktywne napisy i ustawiamy tryb 'disabled',
-    // aby Firefox natychmiast ukrył warstwę napisów (również gdy wideo jest na pauzie)
     for (const textTrack of videoPlayer.textTracks) {
         if (textTrack.cues) {
             while (textTrack.cues.length > 0) {
@@ -681,7 +679,6 @@ function clearSubtitles() {
         textTrack.mode = 'disabled';
     }
 
-    // 2. Usuwamy elementy <track> z DOM
     videoPlayer.querySelectorAll('track').forEach(track => {
         if (track.track) {
             track.track.mode = 'disabled';
@@ -689,7 +686,6 @@ function clearSubtitles() {
         track.remove();
     });
 
-    // 3. Zwalniamy pamięć po poprzednim pliku Blob
     if (currentSubtitleUrl) {
         URL.revokeObjectURL(currentSubtitleUrl);
         currentSubtitleUrl = null;
@@ -726,7 +722,6 @@ function updateInterfaceLanguage() {
     if (leftHotspot.style.display === "flex") updateHotspotVisibility();
 }
 
-// Logika widoczności przycisku napisów I GŁOŚNOŚCI (Menu vs Film vs Pauza)
 function updateSubtitleButtonVisibility() {
     const isStartMenuVisible = startScreen.style.display !== 'none';
     const isEndMenuVisible = endScreen.style.display === 'flex';
@@ -749,24 +744,19 @@ function updateSubtitleButtonVisibility() {
 
 // --- 4. KONTROLA WIDEO ---
 function loadSubtitle(videoPath) {
-    // 1. Wyłączamy i usuwamy poprzednie napisy
     clearSubtitles();
     
-    // 2. Jeśli napisy wyłączone - kończymy
     if (subtitleState === 'off') return;
 
-    // 3. Pobieramy treść z bazy danych w JS
     const videoData = subtitlesDB[videoPath];
     if (!videoData) {
         console.log("Brak napisów w bazie dla: " + videoPath);
         return;
     }
 
-    // 4. Wybieramy język i sprawdzamy czy tekst nie jest pusty
     const srtContent = subtitleState === 'pl' ? videoData.pl : videoData.en;
     if (!srtContent || !srtContent.trim()) return;
 
-    // 5. Tworzymy nowy Blob z jawnym kodowaniem UTF-8 i nowy element <track>
     const vttBlob = new Blob([convertSrtToVtt(srtContent)], { type: 'text/vtt;charset=utf-8' });
     currentSubtitleUrl = URL.createObjectURL(vttBlob);
 
@@ -785,17 +775,15 @@ function loadSubtitle(videoPath) {
 
 function loadVideo(filePath) {
     currentVideoPath = filePath;
-    if (filePath === "videos/moduł1.mp4") lastModulePlayed = "moduł1";
-    else if (filePath === "videos/moduł2.mp4") lastModulePlayed = "moduł2";
+    if (filePath === "videos/modul1.mp4") lastModulePlayed = "modul1";
+    else if (filePath === "videos/modul2.mp4") lastModulePlayed = "modul2";
     
-    // Najpierw ustawiamy nowe źródło wideo, aby Firefox nie zresetował dodanego później <track>
     videoPlayer.src = filePath;
     videoPlayer.style.display = 'block';
     videoPlayer.muted = false;
     videoPlayer.poster = ""; 
     videoPlayer.load();
 
-    // Dopiero po zainicjowaniu nowego źródła podpinamy ścieżkę napisów
     loadSubtitle(filePath);
 
     videoPlayer.onloadedmetadata = function () {
@@ -808,7 +796,6 @@ function loadVideo(filePath) {
     if (!videoHistory.includes(filePath)) videoHistory.push(filePath);
 }
 
-// Dodatkowe zabezpieczenie dla Firefoksa po pełnym załadowaniu danych klatki
 videoPlayer.addEventListener('loadeddata', forceActiveSubtitlesVisible);
 
 // --- 5. INTERAKCJA I LOGIKA WYBORU ---
@@ -885,22 +872,21 @@ function chooseRandomHotspot() {
 function handleChoice(side) {
     stopCountdown();
     if (currentVideoPath === "videos/scena1.mp4") {
-        loadVideo(side === 'left' ? "videos/moduł1.mp4" : "videos/moduł2.mp4");
+        loadVideo(side === 'left' ? "videos/modul1.mp4" : "videos/modul2.mp4");
     } else if (currentVideoPath === "videos/scena2.mp4") {
         if (side === 'left') {
-            if (lastModulePlayed === "moduł1") loadVideo("videos/moduł2.1.1.mp4");
-            else if (lastModulePlayed === "moduł2") loadVideo("videos/moduł2.1.2.mp4");
-            else loadVideo("videos/moduł2.1.1.mp4");
-        } else loadVideo("videos/moduł2.2.mp4");
+            if (lastModulePlayed === "modul1") loadVideo("videos/modul2.1.1.mp4");
+            else if (lastModulePlayed === "modul2") loadVideo("videos/modul2.1.2.mp4");
+            else loadVideo("videos/modul2.1.1.mp4");
+        } else loadVideo("videos/modul2.2.mp4");
     } else if (currentVideoPath === "videos/scena3.mp4") {
-        loadVideo(side === 'left' ? "videos/moduł3.1.mp4" : "videos/moduł3.2.mp4");
+        loadVideo(side === 'left' ? "videos/modul3.1.mp4" : "videos/modul3.2.mp4");
     }
 }
 
 // --- 6. OBSŁUGA ZDARZEŃ (LISTENERS) ---
 updateInterfaceLanguage();
 
-// Przełącznik napisów
 subtitleBtn.addEventListener('click', function(e) {
     e.stopPropagation();
 
@@ -918,7 +904,6 @@ subtitleBtn.addEventListener('click', function(e) {
     }
 });
 
-// Kliknięcie w wybór
 [leftHotspot, rightHotspot].forEach(btn => {
     btn.addEventListener("mousedown", function (e) {
         e.stopPropagation();
@@ -928,7 +913,6 @@ subtitleBtn.addEventListener('click', function(e) {
     });
 });
 
-// Start gry
 startButton.addEventListener("click", function () {
     startScreen.style.display = "none";
     document.getElementById('video-container').style.display = "block";
@@ -937,7 +921,6 @@ startButton.addEventListener("click", function () {
     setTimeout(updateSubtitleButtonVisibility, 100);
 });
 
-// Restart gry
 restartButton.addEventListener("click", function () {
     endScreen.style.display = "none";
     backgroundVideo.style.display = "none"; 
@@ -949,7 +932,6 @@ restartButton.addEventListener("click", function () {
     setTimeout(updateSubtitleButtonVisibility, 100);
 });
 
-// Globalna obsługa kliknięć (Pauza/Play)
 document.addEventListener("click", function (e) {
     if (isInteracting) return;
     if (e.target.closest('button') || e.target.closest('.hotspot') || e.target.tagName === 'INPUT') return;
@@ -960,27 +942,25 @@ document.addEventListener("click", function (e) {
     videoPlayer.paused ? videoPlayer.play() : videoPlayer.pause();
 });
 
-// Przewijanie scrollem
 videoPlayer.addEventListener('wheel', function (e) {
     e.preventDefault();
     videoPlayer.currentTime = Math.max(0, Math.min(videoPlayer.duration, videoPlayer.currentTime + (e.deltaY < 0 ? -5 : 5)));
     updateHotspotVisibility();
 });
 
-// Logika końca filmu (Scenariusz)
 videoPlayer.addEventListener('ended', function () {
     const cp = currentVideoPath;
     
     // 1. Przejścia liniowe
-    if (cp.includes("moduł1.mp4") || cp.includes("moduł2.mp4")) { loadVideo("videos/scena2.mp4"); return; }
-    if (cp.includes("moduł2.1.1.mp4") || cp.includes("moduł2.1.2.mp4") || cp.includes("moduł2.2.mp4")) { loadVideo("videos/scena3.mp4"); return; }
+    if (cp.includes("modul1.mp4") || cp.includes("modul2.mp4")) { loadVideo("videos/scena2.mp4"); return; }
+    if (cp.includes("modul2.1.1.mp4") || cp.includes("modul2.1.2.mp4") || cp.includes("modul2.2.mp4")) { loadVideo("videos/scena3.mp4"); return; }
 
     // 2. Wyliczenie zakończenia
-    if (cp.includes("moduł3")) {
+    if (cp.includes("modul3")) {
         const h = videoHistory.join(",");
-        if ((h.includes("moduł2.1.1") || h.includes("moduł2.2")) && h.includes("moduł3.1")) loadVideo("videos/zakonczenie1.mp4");
-        else if ((h.includes("moduł2.1.1") || h.includes("moduł2.2")) && h.includes("moduł3.2")) loadVideo("videos/zakonczenie2.mp4");
-        else if (h.includes("moduł2.1.2") && h.includes("moduł3.1")) loadVideo("videos/zakonczenie3.mp4");
+        if ((h.includes("modul2.1.1") || h.includes("modul2.2")) && h.includes("modul3.1")) loadVideo("videos/zakonczenie1.mp4");
+        else if ((h.includes("modul2.1.1") || h.includes("modul2.2")) && h.includes("modul3.2")) loadVideo("videos/zakonczenie2.mp4");
+        else if (h.includes("modul2.1.2") && h.includes("modul3.1")) loadVideo("videos/zakonczenie3.mp4");
         else loadVideo("videos/zakonczenie4.mp4");
         return;
     }
